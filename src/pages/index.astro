@@ -1,7 +1,28 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import Education from '../components/Education.astro';
+import Experience from '../components/Experience.astro';
+import Profile from '../components/Profile.astro';
+import Projects from '../components/Projects.astro';
+import Layout from '../layouts/Layout.astro';
 
 const profile = await getEntry('profile', 'profile');
+if (!profile) throw new Error('Missing src/content/profile.md');
+
+// Newest first
+const experience = (await getCollection('experience')).sort(
+  (a, b) => b.data.start.getTime() - a.data.start.getTime(),
+);
+const education = (await getCollection('education')).sort(
+  (a, b) => b.data.start.getTime() - a.data.start.getTime(),
+);
+// Lowest "order" first
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<h1>{profile?.data.name}</h1>
+<Layout title={profile.data.name} description={profile.data.headline}>
+  <Profile profile={profile} />
+  <Experience entries={experience} />
+  <Projects entries={projects} />
+  <Education entries={education} />
+</Layout>

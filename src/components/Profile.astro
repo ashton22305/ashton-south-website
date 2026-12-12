@@ -1,0 +1,18 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Links from './Links.astro';
+
+interface Props {
+  profile: CollectionEntry<'profile'>;
+}
+
+const { profile } = Astro.props;
+const { Content } = await render(profile);
+---
+
+<header class="space-y-4">
+  <h1 class="text-3xl font-bold">{profile.data.name}</h1>
+  <p>{profile.data.headline}</p>
+  <Links links={profile.data.links} />
+  <div class="prose max-w-none"><Content /></div>
+</header>

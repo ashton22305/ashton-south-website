@@ -1,0 +1,31 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Links from './Links.astro';
+
+interface Props {
+  entries: CollectionEntry<'projects'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+{
+  entries.length > 0 && (
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold">Projects</h2>
+      {entries.map(async (entry) => {
+        const { Content } = await render(entry);
+        return (
+          <article class="space-y-2">
+            <h3 class="font-bold">{entry.data.title}</h3>
+            {entry.data.technologies.length > 0 && <p>{entry.data.technologies.join(", ")}</p>}
+            <Links links={entry.data.links} />
+            <div class="prose max-w-none">
+              <Content />
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  )
+}

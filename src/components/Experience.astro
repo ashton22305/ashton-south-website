@@ -1,0 +1,33 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { formatDateRange } from '../lib/dates.ts';
+
+interface Props {
+  entries: CollectionEntry<'experience'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+{
+  entries.length > 0 && (
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold">Experience</h2>
+      {entries.map(async (entry) => {
+        const { Content } = await render(entry);
+        return (
+          <article class="space-y-2">
+            <h3 class="font-bold">
+              {entry.data.role}, {entry.data.company}
+            </h3>
+            <p>{formatDateRange(entry.data.start, entry.data.end)}</p>
+            {entry.data.location && <p>{entry.data.location}</p>}
+            <div class="prose max-w-none">
+              <Content />
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  )
+}

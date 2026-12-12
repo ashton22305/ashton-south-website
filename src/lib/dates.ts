@@ -6,6 +6,6 @@ const monthAndYear = new Intl.DateTimeFormat('en-US', {
 });
 
 /** Example: "Jun 2025 – Aug 2025", or "Jun 2025 – Present" when there is no end date. */
-export function formatDateRange(start: Date, end?: Date): string {
+export function formatDateRange(start: Date, end?: Date | null): string {
   return `${monthAndYear.format(start)} – ${end ? monthAndYear.format(end) : 'Present'}`;
 }
