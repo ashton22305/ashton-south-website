@@ -1,0 +1,7 @@
+---
+import { getEntry } from 'astro:content';
+
+const profile = await getEntry('profile', 'profile');
+---
+
+<h1>{profile?.data.name}</h1>

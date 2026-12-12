@@ -1,0 +1,56 @@
+// Defines which fields each type of content file can have.
+// The build fails with the file and field name if something is missing or invalid.
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const links = z
+  .array(
+    z.object({
+      label: z.string(),
+      url: z.string().regex(/^(https:\/\/|mailto:|\/)/, 'Must start with https://, mailto:, or /'),
+    }),
+  )
+  .default([]);
+
+const profile = defineCollection({
+  loader: glob({ pattern: 'profile.md', base: './src/content' }),
+  schema: z.object({
+    name: z.string(),
+    headline: z.string(),
+    links,
+  }),
+});
+
+const experience = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/experience' }),
+  schema: z.object({
+    company: z.string(),
+    role: z.string(),
+    location: z.string().optional(),
+    start: z.date(),
+    end: z.date().nullish(), // Leave out or blank to show "Present"
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number(), // Lowest number is shown first
+    technologies: z.array(z.string()).default([]),
+    links,
+  }),
+});
+
+const education = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/education' }),
+  schema: z.object({
+    school: z.string(),
+    degree: z.string(),
+    start: z.date(),
+    end: z.date().nullish(), // Leave out or blank to show "Present"
+  }),
+});
+
+export const collections = { profile, experience, projects, education };
