@@ -30,13 +30,13 @@ Each file has fields between the `---` lines and ordinary
 | `projects/*.md` | `title`, `order` | `technologies`, `links` |
 | `education/*.md` | `school`, `degree`, `start` | `end` |
 
-- **Dates** are written `2025-06-01`; only the month and year are shown. With no `end`, the site shows "Present".
+- **Dates** are written `2025-06-01`. Only the month and year are shown, so always use `01` as the day. With no `end`, the site shows "Present".
 - **Order:** projects go from lowest `order` to highest. Experience and education go newest first.
 - **Links** must start with `https://`, `mailto:`, or `/`.
 - **Quotes:** put quotes around a field's text if it contains a colon, as in `title: "Chess: The App"`.
 - **Files** such as a résumé go in `public/`. `public/resume.pdf` is linked as `/resume.pdf`.
 
-If a field is missing or invalid, the error names the file and the field.
+Delete the line for any optional field you don't need. If a field is missing, misspelled, or invalid, the error names the file and the field.
 
 ## Where the code is
 
@@ -53,7 +53,7 @@ If a field is missing or invalid, the error names the file and the field.
 ## Add a field
 
 1. Add it to the content type in `src/content.config.ts`.
-2. Show it in the matching component with `{entry.data.yourField}`.
+2. Show it in the matching component with `{entry.data.yourField}` (in `Profile.astro`, `{profile.data.yourField}`).
 
 ## Add a section
 
@@ -62,4 +62,4 @@ For example, "Awards":
 1. Create `src/content/awards/` with a Markdown file in it.
 2. In `src/content.config.ts`, copy the `projects` block, rename it `awards`, change its folder and fields, and add `awards` to the `collections` line at the bottom.
 3. Copy `src/components/Projects.astro` to `Awards.astro`. Change `'projects'` to `'awards'`, the heading, and the fields shown.
-4. In `src/pages/index.astro`, import `Awards`, load the entries with `getCollection('awards')`, and add `<Awards entries={awards} />` where you want it.
+4. In `src/pages/index.astro`, import `Awards`, copy the `const projects = ...` line (including its sorting) and change both names to `awards`, then add `<Awards entries={awards} />` where you want it.
