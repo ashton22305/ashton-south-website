@@ -10,7 +10,18 @@ npm install    # first time only
 npm run dev    # prints a local address; updates as you save
 ```
 
-Before publishing, run `npm test` and `npm run build`. The finished site goes in `dist/`.
+## Publish changes
+
+`main` is protected, so every change goes through a pull request:
+
+```sh
+git switch -c my-change     # start a branch
+# edit and commit as usual
+git push -u origin my-change
+gh pr create --fill         # or open the pull request on GitHub
+```
+
+GitHub builds the site on every pull request, and it can only be merged once that `build` check passes. Merging publishes the site to https://ashtonsouth.me within a few minutes. To check a change locally first, run `npm test` and `npm run build`.
 
 ## Edit content
 
@@ -51,7 +62,8 @@ Delete the line for any optional field you don't need. If a field is missing, mi
 | `src/layouts/Layout.astro` | The page around the content: title, metadata, width |
 | `src/styles/global.css` | Loads Tailwind |
 | `src/lib/dates.ts` | Formats dates (tested in `dates.test.ts`) |
-| `astro.config.mjs` | Connects Tailwind to Astro |
+| `astro.config.mjs` | Connects Tailwind to Astro and sets the site address |
+| `.github/workflows/build.yml` | Builds every pull request, and publishes `main` to GitHub Pages |
 
 ## Add an icon
 
