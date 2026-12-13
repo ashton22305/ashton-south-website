@@ -18,7 +18,12 @@ const { entries } = Astro.props;
         return (
           <article class="space-y-2">
             <h3 class="font-bold">
-              {entry.data.role}, {entry.data.company}
+              {entry.data.role},{' '}
+              {entry.data.website ? (
+                <a class="underline" href={entry.data.website}>{entry.data.company}</a>
+              ) : (
+                entry.data.company
+              )}
             </h3>
             <p>{formatDateRange(entry.data.start, entry.data.end)}</p>
             {entry.data.location && <p>{entry.data.location}</p>}

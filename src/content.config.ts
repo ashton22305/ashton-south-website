@@ -4,11 +4,15 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const url = z.string().regex(/^(https:\/\/|mailto:|\/)/, 'Must start with https://, mailto:, or /');
+
 const links = z
   .array(
     z.strictObject({
       label: z.string(),
-      url: z.string().regex(/^(https:\/\/|mailto:|\/)/, 'Must start with https://, mailto:, or /'),
+      url,
+      // Shows the icon instead of the label. Each name is a file in src/icons/.
+      icon: z.enum(['github', 'linkedin', 'email']).optional(),
     }),
   )
   .default([]);
@@ -26,6 +30,7 @@ const experience = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/experience' }),
   schema: z.strictObject({
     company: z.string(),
+    website: url.optional(), // Makes the company name a link
     role: z.string(),
     location: z.string().optional(),
     start: z.date(),

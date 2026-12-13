@@ -1,19 +1,37 @@
 ---
 interface Props {
-  links: { label: string; url: string }[];
+  links: { label: string; url: string; icon?: string }[];
 }
 
 const { links } = Astro.props;
+
+// Every file in src/icons/, by name: src/icons/github.svg becomes "github".
+const iconFiles = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>(
+  '../icons/*.svg',
+  { eager: true },
+);
+const icons = Object.fromEntries(
+  Object.entries(iconFiles).map(([path, file]) => [path.split('/').pop()!.replace('.svg', ''), file.default]),
+);
 ---
 
 {
   links.length > 0 && (
-    <ul class="flex flex-wrap gap-4">
-      {links.map((link) => (
-        <li>
-          <a class="underline" href={link.url}>{link.label}</a>
-        </li>
-      ))}
+    <ul class="flex flex-wrap items-center gap-5">
+      {links.map((link) => {
+        const Icon = link.icon && icons[link.icon];
+        return (
+          <li>
+            {Icon ? (
+              <a class="block transition hover:opacity-70" href={link.url} aria-label={link.label} title={link.label}>
+                <Icon class="size-[30px]" aria-hidden="true" />
+              </a>
+            ) : (
+              <a class="underline" href={link.url}>{link.label}</a>
+            )}
+          </li>
+        );
+      })}
     </ul>
   )
 }

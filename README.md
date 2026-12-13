@@ -26,14 +26,16 @@ Each file has fields between the `---` lines and ordinary
 | File | Required fields | Optional fields |
 |---|---|---|
 | `profile.md` | `name`, `headline` | `links` |
-| `experience/*.md` | `company`, `role`, `start` | `end`, `location` |
+| `experience/*.md` | `company`, `role`, `start` | `end`, `location`, `website` |
 | `projects/*.md` | `title`, `order` | `technologies`, `links` |
 | `education/*.md` | `school`, `degree`, `start` | `end` |
 
 - **Dates** are written `2025-06-01`. Only the month and year are shown, so always use `01` as the day. With no `end`, the site shows "Present".
 - **Order:** projects go from lowest `order` to highest. Experience and education go newest first.
-- **Links** must start with `https://`, `mailto:`, or `/`.
+- **Links in text** use Markdown: `[Food Recovery Network](https://org.osu.edu/osufrn/)`; for bold link text, put the `**` inside the brackets.
+- **Links** must start with `https://`, `mailto:`, or `/`. Add `icon: github`, `icon: linkedin`, or `icon: email` to show that icon instead of the label.
 - **Quotes:** put quotes around a field's text if it contains a colon, as in `title: "Chess: The App"`.
+- **Subheadings** within an entry start with `####`, as in `education/ohio-state.md`.
 - **Files** such as a résumé go in `public/`. `public/resume.pdf` is linked as `/resume.pdf`.
 
 Delete the line for any optional field you don't need. If a field is missing, misspelled, or invalid, the error names the file and the field.
@@ -45,10 +47,17 @@ Delete the line for any optional field you don't need. If a field is missing, mi
 | `src/content.config.ts` | Which fields each content type has |
 | `src/pages/index.astro` | Loads content, sorts it, and sets the section order |
 | `src/components/` | One file per section, plus `Links.astro` for lists of links |
+| `src/icons/` | Link icons (Font Awesome Free, CC BY 4.0) |
 | `src/layouts/Layout.astro` | The page around the content: title, metadata, width |
 | `src/styles/global.css` | Loads Tailwind |
 | `src/lib/dates.ts` | Formats dates (tested in `dates.test.ts`) |
 | `astro.config.mjs` | Connects Tailwind to Astro |
+
+## Add an icon
+
+1. Put the SVG file in `src/icons/`, such as `src/icons/devpost.svg`. Set its colour inside the file with `fill="#…"`.
+2. Add its name (`devpost`) to the `icon` list in `src/content.config.ts`.
+3. Use it in a content file with `icon: devpost`.
 
 ## Add a field
 
